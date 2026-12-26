@@ -1,0 +1,41 @@
+{
+  "name": "Cordis student harness",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "../lab/Cogentive_Student_Installers"
+  },
+  "remoteUser": "vscode",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" }
+  },
+  // Supplies CORDIS_GATEWAY_API_KEY. The file is git-ignored and must exist, or the container won't start.
+  "runArgs": ["--env-file", "${localWorkspaceFolder}/.devcontainer/.env"
+    // "--security-opt", "no-new-privileges",
+    // "--pids-limit", "2048"
+  ],
+  // Mirrors start.sh. Default lab is pi; sourcing start.sh with another lab switches the paths.
+  "containerEnv": {
+    "CORDIS_STUDENT_COURSE_SESSION": "di-capped-20261219",
+    "CORDIS_BASE_MODEL": "deepseek/deepseek-v4.1-flash-1017",
+    "CORDIS_EVOLUTION_STATE_DIR": "/home/vscode/.cordis-course/pi/state",
+    "CORDIS_EVOLUTION_DATA_DIR": "/home/vscode/.cordis-course/pi/data",
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+  },
+  // Keeps evolved harnesses and state (~/.cordis-course) and the Claude Code login, settings
+  // and sessions (~/.claude) across container rebuilds.
+  "mounts": [
+    "source=cordis-course-${devcontainerId},target=/home/vscode/.cordis-course,type=volume",
+    "source=claude-config-${devcontainerId},target=/home/vscode/.claude,type=volume"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code"
+      ],
+      "settings": {
+        // start.sh must be sourced from Bash.
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

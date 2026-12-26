@@ -222,4 +222,10 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+**/.DS_Store
+
 notes/meetings/
+
+# Course bundle: shared key and large installers
+lab/Course Gateway Key.txt
+lab/Cogentive_Student_Installers/
